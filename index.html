@@ -3,51 +3,75 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#080a0f">
+    <meta name="theme-color" content="#080b11">
     <title>Reborn Wobkot</title>
     <style>
-      :root { color-scheme: dark; font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      :root { color-scheme: dark; font-family: Arial, Helvetica, sans-serif; background: #080b11; color: #f2f5fa; }
       * { box-sizing: border-box; }
-      body { min-height: 100vh; margin: 0; padding: 32px 18px; display: grid; place-items: center; color: #f5f7fb; background: radial-gradient(ellipse at 50% 20%, #202837 0, #10141d 36%, #080a0f 74%); }
-      .app { width: min(100%, 760px); text-align: center; }
-      .eyebrow { color: #98a5ba; letter-spacing: .22em; font-size: .72rem; text-transform: uppercase; }
-      h1 { margin: 10px 0 8px; font-size: clamp(1.8rem, 6vw, 2.8rem); letter-spacing: -.04em; }
-      .hint { margin: 0 auto 28px; max-width: 540px; color: #aeb8c8; line-height: 1.55; }
-      .platform { min-height: 24px; margin-bottom: 20px; color: #83d5a5; font-size: .9rem; }
-      .start { width: 166px; height: 166px; border: 1px solid #64738b; border-radius: 50%; color: white; background: radial-gradient(circle at 35% 25%, #29384f, #111722 68%); box-shadow: 0 0 0 9px #ffffff08, 0 18px 70px #0009, inset 0 1px 14px #ffffff14; cursor: pointer; transition: transform .18s, border-color .18s, box-shadow .18s; }
-      .start:hover { transform: translateY(-3px); border-color: #a9c4ef; box-shadow: 0 0 0 10px #ffffff0a, 0 20px 80px #000b, inset 0 1px 14px #ffffff20; }
+      body { min-height: 100vh; margin: 0; padding: 30px 16px; display: grid; place-items: center; }
+      .app { width: min(100%, 720px); padding: 28px; border: 1px solid #273143; border-radius: 16px; background: #0e131c; text-align: center; }
+      .brand { display: flex; align-items: center; justify-content: center; gap: 9px; color: #adb9ca; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+      .brand svg { width: 22px; height: 22px; color: #8eb8ff; }
+      h1 { margin: 12px 0 6px; font-size: clamp(25px, 5vw, 36px); letter-spacing: -.04em; }
+      .intro { margin: 0 auto 22px; color: #9ca9bb; font-size: 14px; line-height: 1.5; }
+      .platform { min-height: 20px; margin: 0 auto 18px; color: #8ecda8; font-size: 13px; }
+      .start { width: 128px; height: 128px; padding: 14px; border: 1px solid #5376a8; border-radius: 50%; color: #f5f8ff; background: #152238; cursor: pointer; }
+      .start:hover { border-color: #a7c9ff; background: #1a2b45; }
       .start:disabled { cursor: wait; opacity: .65; }
-      .ps-logo { display: block; margin: 0 auto 7px; font-size: 3.8rem; font-weight: 800; line-height: 1; font-style: italic; letter-spacing: -.14em; padding-right: .14em; }
-      .start-label { font-size: .86rem; letter-spacing: .08em; }
-      .selector { width: min(100%, 420px); margin: 30px auto 0; text-align: left; }
-      label { display: block; margin-bottom: 9px; color: #c7d0df; font-size: .9rem; }
-      select { width: 100%; padding: 13px 14px; border: 1px solid #384355; border-radius: 10px; color: #f5f7fb; background: #111722; font: inherit; }
-      select:focus-visible, button:focus-visible { outline: 2px solid #9bbcff; outline-offset: 3px; }
-      .note { margin: 10px 0 0; color: #7f8ba0; font-size: .78rem; line-height: 1.5; }
-      #console { width: min(100%, 680px); height: 190px; margin: 26px auto 0; padding: 15px; overflow: auto; border: 1px solid #293243; border-radius: 10px; background: #080b10; color: #c1c9d5; text-align: left; white-space: pre-wrap; font: 12px/1.55 "Lucida Console", "Courier New", monospace; }
-      @media (max-width: 480px) { body { padding: 26px 14px; } .start { width: 146px; height: 146px; } #console { height: 170px; } }
+      .start svg { display: block; width: 46px; height: 46px; margin: 0 auto 8px; }
+      .start-label { font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+      .selector { max-width: 480px; margin: 24px auto 0; text-align: left; }
+      .selector label { display: block; margin-bottom: 9px; color: #e0e7f1; font-size: 13px; font-weight: 700; }
+      .flavors { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+      .flavor { display: flex; min-height: 58px; align-items: center; gap: 10px; padding: 10px; border: 1px solid #27364c; border-radius: 10px; background: #111925; }
+      .flavor svg { flex: 0 0 28px; width: 28px; height: 28px; color: #8eb8ff; }
+      .flavor strong { display: block; font-size: 12px; }
+      .flavor small { display: block; margin-top: 3px; color: #91a0b4; font-size: 10px; }
+      select { width: 100%; min-height: 42px; padding: 9px 12px; border: 1px solid #35445b; border-radius: 8px; color: #f2f5fa; background: #0b1018; font: inherit; font-size: 13px; }
+      select:focus-visible, button:focus-visible { outline: 2px solid #91baff; outline-offset: 3px; }
+      .note { margin: 8px 0 0; color: #8290a4; font-size: 11px; line-height: 1.45; }
+      .console-panel { margin-top: 22px; overflow: hidden; border: 1px solid #263246; border-radius: 10px; background: #090d13; text-align: left; }
+      .console-title { padding: 9px 12px; border-bottom: 1px solid #202b3b; color: #a9b7ca; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+      #console { width: 100%; height: 150px; margin: 0; padding: 12px; overflow: auto; color: #b6c4d7; white-space: pre-wrap; overflow-wrap: anywhere; font: 11px/1.5 Consolas, "Courier New", monospace; }
+      @media (max-width: 480px) { .app { padding: 22px 16px; } .flavors { gap: 7px; } .flavor { gap: 7px; padding: 8px; } }
     </style>
     <script src="./src/main.js" defer></script>
   </head>
   <body>
     <main class="app">
-      <div class="eyebrow">Reborn Wobkot</div>
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3v17.2l5.1 1.6V8.2c0-1.6.7-2.7 1.9-2.3 1.5.4 1.8 2.1 1.8 3.7v5.4c3.2 1.5 5.2 0 5.2-4 0-4.2-1.5-6.1-5.8-7.5C20 2.1 16 1 16 3ZM3.7 20.1c-2.2.8-2.6 2.1-.8 2.7 1.7.6 4.5.4 6.7-.4l8.8-3.1v-3.5L3.7 20.1Zm24.6-.8c-1.6-.6-3.7-.7-5.8-.2l-4.1 1.4v3.4l8.3-2.9c2.2-.8 3.3-1.2 1.6-1.7ZM10.5 24.5v3.1l5.5 1.7v-3.5l-5.5-1.3Z" fill="currentColor"/></svg>
+        <span>Reborn Wobkot</span>
+      </div>
       <h1>Payload launcher</h1>
-      <p class="hint">Choose your HEN flavor, then press the button to start. Use only on a supported console and firmware.</p>
+      <p class="intro">Choose your HEN flavor, then start the loader on your supported console.</p>
       <div class="platform" id="platform" role="status">Checking platform…</div>
       <button class="start" id="start" type="button" aria-label="Click to start">
-        <span class="ps-logo" aria-hidden="true">PS</span>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 5v28.5l8 2.5V13.7c0-2.4 1.1-4 3-3.4 2.3.6 2.7 3.2 2.7 5.7v8.3c4.9 2.2 8 0 8-6.2 0-6.4-2.3-9.3-8.9-11.5C26.1 3.6 20 2 20 5ZM2.1 31.4c-3.4 1.2-4 3.2-1.2 4.1 2.6 1 6.9.6 10.3-.6L25 30.1v-5.4L2.1 31.4Zm38-1.3c-2.5-.9-5.7-1.1-8.9-.3L25 32v5.2l12.8-4.5c3.4-1.2 5.1-1.8 2.3-2.6ZM11.2 38v4.8L20 45.5v-5.4L11.2 38Z" fill="currentColor"/></svg>
         <span class="start-label">Click to start</span>
       </button>
-      <div class="selector">
+      <section class="selector" aria-label="HEN selection">
         <label for="hen-flavor">Choose your HEN flavor</label>
-        <select id="hen-flavor">
+        <div class="flavors" aria-hidden="true">
+          <div class="flavor">
+            <svg viewBox="0 0 32 32"><path d="M16 2.5 28 9v14L16 29.5 4 23V9l12-6.5Zm0 3.2L7 10.5v11l9 4.8 9-4.8v-11l-9-4.8Zm-1.6 3.7h3.2v8.2h-3.2V9.4Zm0 10h3.2v3.2h-3.2v-3.2Z" fill="currentColor"/></svg>
+            <span><strong>GoldHEN</strong><small>Gold payload</small></span>
+          </div>
+          <div class="flavor">
+            <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 1 0 0 26 13 13 0 0 0 0-26Zm0 3.2a9.8 9.8 0 1 1 0 19.6 9.8 9.8 0 0 1 0-19.6Zm-1.6 3.2h3.2v8.2h-3.2V9.4Zm0 10h3.2v3.2h-3.2v-3.2Z" fill="currentColor"/></svg>
+            <span><strong>PS4HEN</strong><small>Standard payload</small></span>
+          </div>
+        </div>
+        <select id="hen-flavor" aria-label="Choose your HEN flavor">
           <option value="./src/ps4/goldhen.bin">GoldHEN</option>
           <option value="./src/ps4/hen.bin">PS4HEN</option>
         </select>
-        <p class="note">Selection is saved in this browser. Keep the console awake while the exploit runs.</p>
-      </div>
-      <pre id="console" aria-live="polite"></pre>
+        <p class="note">Your choice is saved in this browser.</p>
+      </section>
+      <section class="console-panel" aria-label="Console output">
+        <div class="console-title">Console output</div>
+        <pre id="console" aria-live="polite"></pre>
+      </section>
     </main>
   </body>
 </html>
