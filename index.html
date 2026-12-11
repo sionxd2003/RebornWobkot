@@ -22,7 +22,7 @@
       .start-label { font-size: 12px; font-weight: 700; letter-spacing: .04em; }
       .selector { max-width: 480px; margin: 24px auto 0; text-align: left; }
       .selector label { display: block; margin-bottom: 9px; color: #e0e7f1; font-size: 13px; font-weight: 700; }
-      .flavors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+      .flavors { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
       .flavor { display: flex; min-height: 58px; align-items: center; gap: 10px; padding: 10px; border: 1px solid #27364c; border-radius: 10px; background: #111925; }
       .flavor svg { flex: 0 0 28px; width: 28px; height: 28px; color: #8eb8ff; }
       .flavor strong { display: block; font-size: 12px; }
@@ -65,11 +65,16 @@
             <svg viewBox="0 0 32 32"><path d="M16 2.5 28 9v14L16 29.5 4 23V9l12-6.5Zm0 3.2L7 10.5v11l9 4.8 9-4.8v-11l-9-4.8Zm-5 5h10v2.8h-3.6v9h-2.8v-9H11v-2.8Z" fill="currentColor"/></svg>
             <span><strong>nexHEN</strong><small>PS4 payload</small></span>
           </div>
+          <div class="flavor">
+            <svg viewBox="0 0 32 32"><path d="M16 2.5 28 9v14L16 29.5 4 23V9l12-6.5Zm0 3.2L7 10.5v11l9 4.8 9-4.8v-11l-9-4.8ZM11 11h10v2.8h-3.6v9h-2.8v-9H11V11Z" fill="currentColor"/></svg>
+            <span><strong>RebornHEN</strong><small>Custom PS4 payload</small></span>
+          </div>
         </div>
         <select id="hen-flavor" aria-label="Choose your HEN flavor">
           <option value="./src/ps4/goldhen.bin">GoldHEN</option>
           <option value="./src/ps4/hen.bin">PS4HEN</option>
           <option value="./src/ps4/nexHEN-PS4.bin">nexHEN</option>
+          <option value="./src/ps4/rebornhen.bin">RebornHEN</option>
         </select>
         <p class="note">Your choice is saved in this browser.</p>
       </section>
