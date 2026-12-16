@@ -21,8 +21,13 @@
       .eyebrow::before { width: 22px; height: 2px; background: #fcee0a; content: ""; }
       h1 { max-width: 420px; margin: 0; color: #fcee0a; font-size: clamp(40px, 5.2vw, 62px); font-weight: 900; letter-spacing: -.06em; line-height: .94; text-transform: uppercase; }
       .intro { max-width: 380px; margin: 19px 0 22px; color: #c2c7c3; font-size: 14px; line-height: 1.7; }
-      .platform { display: flex; min-height: 20px; align-items: center; gap: 8px; margin: 0 0 26px; color: #fcee0a; font-size: 12px; }
+      .platform { display: flex; min-height: 20px; align-items: center; gap: 8px; margin: 0 0 20px; color: #fcee0a; font-size: 12px; }
       .platform::before { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 12px currentColor; content: ""; }
+      .cache-box { width: 100%; max-width: 380px; margin: 0 0 22px; padding: 11px 13px; border: 1px solid #353a37; border-left: 3px solid #00f0ff; background: #0c0f10; }
+      .cache-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; color: #e9e7dc; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+      #cache-pct { color: #fcee0a; }
+      .cache-track { width: 100%; height: 6px; overflow: hidden; background: #1c2123; }
+      .cache-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #00f0ff, #fcee0a); transition: width .15s ease; }
       .start { display: flex; width: auto; min-height: 54px; align-items: center; justify-content: center; gap: 11px; padding: 12px 20px; border: 0; border-left: 4px solid #00f0ff; border-radius: 0; color: #111310; background: #fcee0a; box-shadow: 0 0 22px rgba(252, 238, 10, .17); cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
       .start:hover { transform: translateY(-2px); box-shadow: 0 0 28px rgba(252, 238, 10, .36); }
       .start:disabled { cursor: wait; opacity: .65; }
@@ -62,6 +67,15 @@
         <h1 id="page-title">Payload launcher</h1>
         <p class="intro">Choose your HEN payload, then start the loader on your supported console.</p>
         <div class="platform" id="platform" role="status">Checking platform…</div>
+        <div class="cache-box" id="cache-box" hidden>
+          <div class="cache-head">
+            <span id="cache-status">Checking offline cache…</span>
+            <span id="cache-pct">0%</span>
+          </div>
+          <div class="cache-track">
+            <div class="cache-fill" id="cache-fill"></div>
+          </div>
+        </div>
         <button class="start" id="start" type="button" aria-label="Click to start">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 5v28.5l8 2.5V13.7c0-2.4 1.1-4 3-3.4 2.3.6 2.7 3.2 2.7 5.7v8.3c4.9 2.2 8 0 8-6.2 0-6.4-2.3-9.3-8.9-11.5C26.1 3.6 20 2 20 5ZM2.1 31.4c-3.4 1.2-4 3.2-1.2 4.1 2.6 1 6.9.6 10.3-.6L25 30.1v-5.4L2.1 31.4Zm38-1.3c-2.5-.9-5.7-1.1-8.9-.3L25 32v5.2l12.8-4.5c3.4-1.2 5.1-1.8 2.3-2.6ZM11.2 38v4.8L20 45.5v-5.4L11.2 38Z" fill="currentColor"/></svg>
           <span class="start-label">Click to start</span>
@@ -97,5 +111,58 @@
         <pre id="console" aria-live="polite"></pre>
       </section>
     </main>
+    <script>
+      (function () {
+        var appCache = window.applicationCache;
+        if (!appCache) return;
+
+        var box = document.getElementById("cache-box");
+        var status = document.getElementById("cache-status");
+        var pct = document.getElementById("cache-pct");
+        var fill = document.getElementById("cache-fill");
+        var startBtn = document.getElementById("start");
+
+        function show(text, percent, lockButton) {
+          box.hidden = false;
+          status.textContent = text;
+          pct.textContent = percent + "%";
+          fill.style.width = percent + "%";
+          if (startBtn) startBtn.disabled = !!lockButton;
+        }
+
+        appCache.addEventListener("checking", function () {
+          show("Checking offline cache…", 5, false);
+        });
+
+        appCache.addEventListener("downloading", function () {
+          show("Caching payloads offline…", 10, true);
+        });
+
+        appCache.addEventListener("progress", function (e) {
+          var percent = e.lengthComputable && e.total > 0
+            ? Math.min(99, Math.round((e.loaded / e.total) * 100))
+            : 50;
+          show("Caching files (" + (e.loaded || 0) + "/" + (e.total || "?") + ")…", percent, true);
+        });
+
+        appCache.addEventListener("cached", function () {
+          show("Offline cache ready", 100, false);
+        });
+
+        appCache.addEventListener("updateready", function () {
+          show("Cache updated — reloading…", 100, false);
+          try { appCache.swapCache(); } catch (_) {}
+          setTimeout(function () { location.reload(); }, 600);
+        });
+
+        appCache.addEventListener("noupdate", function () {
+          show("Offline cache active", 100, false);
+        });
+
+        appCache.addEventListener("error", function () {
+          show("Cache error — check network or manifest", 0, false);
+        });
+      })();
+    </script>
   </body>
 </html>
