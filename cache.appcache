@@ -1,17 +1,10 @@
 CACHE MANIFEST
-# build: 20261216-162109
+# build: 20261216-v3
 
 CACHE:
 ./
-./.gitignore
-./.prettierrc
-./1-neon-city-loop.gif
-./host.py
 ./index.html
-./LICENSE.txt
-./localhost.pem
-./README.md
-./.thumbnails/1-neon-city-loop.gif.jpg
+./assets/neon-city-loop.gif
 ./src/kernel.js
 ./src/lapse.js
 ./src/main.js
@@ -24,9 +17,6 @@ CACHE:
 ./src/ps4/hen.bin
 ./src/ps4/impl.js
 ./src/ps4/nexHEN-PS4.bin
-./src/ps4/rebornhen.bin
-./src/ps5/impl.js
-./src/ps5/relapse.js
 
 NETWORK:
 *
