@@ -3,37 +3,50 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#080b11">
+    <meta name="theme-color" content="#090b0e">
     <title>Reborn Wobkot</title>
     <style>
-      :root { color-scheme: dark; font-family: Arial, Helvetica, sans-serif; background: #080b11; color: #f2f5fa; }
+      :root { color-scheme: dark; font-family: "Arial Narrow", "Segoe UI", Arial, sans-serif; background: #090b0e; color: #f2f1e8; }
       * { box-sizing: border-box; }
-      body { min-height: 100vh; margin: 0; padding: 30px 16px; display: grid; place-items: center; }
-      .app { width: min(100%, 720px); padding: 28px; border: 1px solid #273143; border-radius: 16px; background: #0e131c; text-align: center; }
-      .brand { display: flex; align-items: center; justify-content: center; gap: 9px; color: #adb9ca; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
-      .brand svg { width: 22px; height: 22px; color: #8eb8ff; }
-      h1 { margin: 12px 0 6px; font-size: clamp(25px, 5vw, 36px); letter-spacing: -.04em; }
-      .intro { margin: 0 auto 22px; color: #9ca9bb; font-size: 14px; line-height: 1.5; }
-      .platform { min-height: 20px; margin: 0 auto 18px; color: #8ecda8; font-size: 13px; }
-      .start { width: 128px; height: 128px; padding: 14px; border: 1px solid #5376a8; border-radius: 50%; color: #f5f8ff; background: #152238; cursor: pointer; }
-      .start:hover { border-color: #a7c9ff; background: #1a2b45; }
+      body { min-height: 100vh; margin: 0; padding: 38px 24px; display: grid; place-items: center; background-color: #090b0e; background-image: linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px), radial-gradient(ellipse at 12% 10%, rgba(252, 238, 10, .09), transparent 34%), radial-gradient(ellipse at 92% 85%, rgba(0, 240, 255, .08), transparent 32%); background-size: 42px 42px, 42px 42px, auto, auto; }
+      .app { position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(370px, .92fr); grid-template-areas: "brand brand" "hero controls" "console console"; gap: 28px 34px; width: min(100%, 1120px); padding: 26px; border: 1px solid #41433a; background: linear-gradient(140deg, rgba(19, 21, 22, .98), rgba(11, 13, 15, .99)); box-shadow: 0 28px 90px rgba(0, 0, 0, .6), 0 0 32px rgba(252, 238, 10, .035); }
+      .app::before { position: absolute; top: -1px; left: 26px; width: 104px; height: 4px; background: #fcee0a; box-shadow: 0 0 14px rgba(252, 238, 10, .55); content: ""; }
+      .brand { display: flex; grid-area: brand; align-items: center; gap: 10px; padding: 3px 0 18px; border-bottom: 1px solid #34362f; color: #e9e7dc; font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+      .brand svg { width: 25px; height: 25px; color: #fcee0a; }
+      .hero { position: relative; display: flex; min-height: 390px; flex-direction: column; align-items: flex-start; justify-content: center; padding: 32px; overflow: hidden; border: 1px solid #393a32; background: linear-gradient(135deg, #171a1a, #111415 68%, #101a1c); color: #fff; text-align: left; }
+      .hero::after { position: absolute; right: -88px; bottom: -120px; width: 280px; height: 280px; border: 1px solid rgba(0, 240, 255, .22); border-radius: 50%; box-shadow: 0 0 0 22px rgba(0, 240, 255, .025), 0 0 0 46px rgba(0, 240, 255, .018); content: ""; pointer-events: none; }
+      .hero-art { position: absolute; z-index: 0; right: -4px; bottom: 8px; width: min(52%, 320px); opacity: .48; mix-blend-mode: screen; pointer-events: none; }
+      .hero > :not(.hero-art) { position: relative; z-index: 1; }
+      .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 20px; color: #00f0ff; font-size: 10px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+      .eyebrow::before { width: 22px; height: 2px; background: #fcee0a; content: ""; }
+      h1 { max-width: 420px; margin: 0; color: #fcee0a; font-size: clamp(40px, 5.2vw, 62px); font-weight: 900; letter-spacing: -.06em; line-height: .94; text-transform: uppercase; }
+      .intro { max-width: 380px; margin: 19px 0 22px; color: #c2c7c3; font-size: 14px; line-height: 1.7; }
+      .platform { display: flex; min-height: 20px; align-items: center; gap: 8px; margin: 0 0 26px; color: #fcee0a; font-size: 12px; }
+      .platform::before { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 12px currentColor; content: ""; }
+      .start { display: flex; width: auto; min-height: 54px; align-items: center; justify-content: center; gap: 11px; padding: 12px 20px; border: 0; border-left: 4px solid #00f0ff; border-radius: 0; color: #111310; background: #fcee0a; box-shadow: 0 0 22px rgba(252, 238, 10, .17); cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
+      .start:hover { transform: translateY(-2px); box-shadow: 0 0 28px rgba(252, 238, 10, .36); }
       .start:disabled { cursor: wait; opacity: .65; }
-      .start svg { display: block; width: 46px; height: 46px; margin: 0 auto 8px; }
-      .start-label { font-size: 12px; font-weight: 700; letter-spacing: .04em; }
-      .selector { max-width: 480px; margin: 24px auto 0; text-align: left; }
-      .selector label { display: block; margin-bottom: 9px; color: #e0e7f1; font-size: 13px; font-weight: 700; }
-      .flavors { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
-      .flavor { display: flex; min-height: 58px; align-items: center; gap: 10px; padding: 10px; border: 1px solid #27364c; border-radius: 10px; background: #111925; }
-      .flavor svg { flex: 0 0 28px; width: 28px; height: 28px; color: #8eb8ff; }
-      .flavor strong { display: block; font-size: 12px; }
-      .flavor small { display: block; margin-top: 3px; color: #91a0b4; font-size: 10px; }
-      select { width: 100%; min-height: 42px; padding: 9px 12px; border: 1px solid #35445b; border-radius: 8px; color: #f2f5fa; background: #0b1018; font: inherit; font-size: 13px; }
-      select:focus-visible, button:focus-visible { outline: 2px solid #91baff; outline-offset: 3px; }
-      .note { margin: 8px 0 0; color: #8290a4; font-size: 11px; line-height: 1.45; }
-      .console-panel { margin-top: 22px; overflow: hidden; border: 1px solid #263246; border-radius: 10px; background: #090d13; text-align: left; }
-      .console-title { padding: 9px 12px; border-bottom: 1px solid #202b3b; color: #a9b7ca; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-      #console { width: 100%; height: 150px; margin: 0; padding: 12px; overflow: auto; color: #b6c4d7; white-space: pre-wrap; overflow-wrap: anywhere; font: 11px/1.5 Consolas, "Courier New", monospace; }
-      @media (max-width: 480px) { .app { padding: 22px 12px; } .flavors { gap: 6px; } .flavor { gap: 5px; padding: 7px 5px; } .flavor svg { flex-basis: 22px; width: 22px; height: 22px; } .flavor strong { font-size: 10px; } .flavor small { font-size: 9px; } }
+      .start svg { display: block; width: 26px; height: 26px; margin: 0; }
+      .start-label { font-size: 11px; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; }
+      .control-panel { grid-area: controls; align-self: center; padding: 22px; border: 1px solid #393a32; border-top: 3px solid #fcee0a; border-radius: 0; background: #121516; box-shadow: 0 12px 32px rgba(0, 0, 0, .28); }
+      .selector { text-align: left; }
+      .selector label { display: block; margin-bottom: 14px; color: #fcee0a; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+      .flavors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 13px; }
+      .flavor { display: flex; min-height: 56px; align-items: center; gap: 7px; padding: 8px; border: 1px solid #353a37; background: #191d1e; }
+      .flavor svg { flex: 0 0 22px; width: 22px; height: 22px; color: #00f0ff; }
+      .flavor strong { display: block; color: #f5f3e8; font-size: 10px; }
+      .flavor small { display: block; margin-top: 4px; color: #a6ada8; font-size: 8px; }
+      select { width: 100%; min-height: 44px; padding: 10px 36px 10px 12px; border: 1px solid #515850; border-radius: 0; color: #f5f3e8; background: #0c0f10; font: inherit; font-size: 12px; }
+      select:focus-visible, button:focus-visible { outline: 2px solid #00f0ff; outline-offset: 3px; }
+      .note { margin: 9px 0 0; color: #9ca49f; font-size: 10px; line-height: 1.5; }
+      .console-panel { grid-area: console; margin-top: 0; overflow: hidden; border: 1px solid #343a37; border-left: 3px solid #00f0ff; border-radius: 0; background: #0b0e0f; text-align: left; }
+      .console-title { display: flex; align-items: center; gap: 8px; padding: 11px 13px; border-bottom: 1px solid #343a37; color: #fcee0a; font-size: 9px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+      .console-title::before { width: 6px; height: 6px; border-radius: 50%; background: #00f0ff; box-shadow: 0 0 9px rgba(0, 240, 255, .65); content: ""; }
+      #console { width: 100%; height: 132px; margin: 0; padding: 13px; overflow: auto; color: #c6d0cb; white-space: pre-wrap; overflow-wrap: anywhere; font: 11px/1.6 "Cascadia Code", Consolas, "Courier New", monospace; }
+      @supports selector(.app:has(#console:empty)) { @media (min-width: 761px) { .app:has(#console:empty) { grid-template-areas: "brand brand" "hero controls"; } } .console-panel:has(#console:empty) { display: none; } }
+      @media (max-width: 760px) { body { padding: 24px 14px; } .app { grid-template-columns: 1fr; grid-template-areas: "brand" "hero" "controls" "console"; gap: 18px; width: min(100%, 560px); padding: 18px; } .hero { min-height: 350px; padding: 24px; } h1 { max-width: 500px; } .intro { margin-bottom: 20px; } .control-panel { padding: 18px; } }
+      @media (max-width: 420px) { body { padding: 12px 8px; } .app { gap: 14px; padding: 14px; } .hero { min-height: 320px; padding: 20px; } .hero-art { right: -16px; bottom: 0; width: 58%; opacity: .32; } .flavors { gap: 5px; } .flavor { gap: 5px; padding: 6px; } .flavor svg { flex-basis: 18px; width: 18px; height: 18px; } .flavor strong { font-size: 9px; } .flavor small { font-size: 7px; } .control-panel { padding: 14px; } }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
     </style>
     <script src="./src/main.js" defer></script>
   </head>
@@ -43,41 +56,42 @@
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3v17.2l5.1 1.6V8.2c0-1.6.7-2.7 1.9-2.3 1.5.4 1.8 2.1 1.8 3.7v5.4c3.2 1.5 5.2 0 5.2-4 0-4.2-1.5-6.1-5.8-7.5C20 2.1 16 1 16 3ZM3.7 20.1c-2.2.8-2.6 2.1-.8 2.7 1.7.6 4.5.4 6.7-.4l8.8-3.1v-3.5L3.7 20.1Zm24.6-.8c-1.6-.6-3.7-.7-5.8-.2l-4.1 1.4v3.4l8.3-2.9c2.2-.8 3.3-1.2 1.6-1.7ZM10.5 24.5v3.1l5.5 1.7v-3.5l-5.5-1.3Z" fill="currentColor"/></svg>
         <span>Reborn Wobkot</span>
       </div>
-      <h1>Payload launcher</h1>
-      <p class="intro">Choose your HEN payload, then start the loader on your supported console.</p>
-      <div class="platform" id="platform" role="status">Checking platform…</div>
-      <button class="start" id="start" type="button" aria-label="Click to start">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 5v28.5l8 2.5V13.7c0-2.4 1.1-4 3-3.4 2.3.6 2.7 3.2 2.7 5.7v8.3c4.9 2.2 8 0 8-6.2 0-6.4-2.3-9.3-8.9-11.5C26.1 3.6 20 2 20 5ZM2.1 31.4c-3.4 1.2-4 3.2-1.2 4.1 2.6 1 6.9.6 10.3-.6L25 30.1v-5.4L2.1 31.4Zm38-1.3c-2.5-.9-5.7-1.1-8.9-.3L25 32v5.2l12.8-4.5c3.4-1.2 5.1-1.8 2.3-2.6ZM11.2 38v4.8L20 45.5v-5.4L11.2 38Z" fill="currentColor"/></svg>
-        <span class="start-label">Click to start</span>
-      </button>
-      <section class="selector" aria-label="HEN selection">
-        <label for="hen-flavor">Choose your HEN flavor</label>
-        <div class="flavors" aria-hidden="true">
-          <div class="flavor">
-            <svg viewBox="0 0 32 32"><path d="M16 2.5 28 9v14L16 29.5 4 23V9l12-6.5Zm0 3.2L7 10.5v11l9 4.8 9-4.8v-11l-9-4.8Zm-1.6 3.7h3.2v8.2h-3.2V9.4Zm0 10h3.2v3.2h-3.2v-3.2Z" fill="currentColor"/></svg>
-            <span><strong>GoldHEN</strong><small>Gold payload</small></span>
-          </div>
-          <div class="flavor">
-            <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 1 0 0 26 13 13 0 0 0 0-26Zm0 3.2a9.8 9.8 0 1 1 0 19.6 9.8 9.8 0 0 1 0-19.6Zm-1.6 3.2h3.2v8.2h-3.2V9.4Zm0 10h3.2v3.2h-3.2v-3.2Z" fill="currentColor"/></svg>
-            <span><strong>PS4HEN</strong><small>Standard payload</small></span>
-          </div>
-          <div class="flavor">
-            <svg viewBox="0 0 32 32"><path d="M16 2.5 28 9v14L16 29.5 4 23V9l12-6.5Zm0 3.2L7 10.5v11l9 4.8 9-4.8v-11l-9-4.8Zm-5 5h10v2.8h-3.6v9h-2.8v-9H11v-2.8Z" fill="currentColor"/></svg>
-            <span><strong>nexHEN</strong><small>PS4 payload</small></span>
-          </div>
-          <div class="flavor">
-            <svg viewBox="0 0 32 32"><path d="M16 2.5 28 9v14L16 29.5 4 23V9l12-6.5Zm0 3.2L7 10.5v11l9 4.8 9-4.8v-11l-9-4.8ZM11 11h10v2.8h-3.6v9h-2.8v-9H11V11Z" fill="currentColor"/></svg>
-            <span><strong>RebornHEN</strong><small>Custom PS4 payload</small></span>
-          </div>
-        </div>
-        <select id="hen-flavor" aria-label="Choose your HEN flavor">
-          <option value="./src/ps4/goldhen.bin">GoldHEN</option>
-          <option value="./src/ps4/hen.bin">PS4HEN</option>
-          <option value="./src/ps4/nexHEN-PS4.bin">nexHEN</option>
-          <option value="./src/ps4/rebornhen.bin">RebornHEN</option>
-        </select>
-        <p class="note">Your choice is saved in this browser.</p>
+      <section class="hero" aria-labelledby="page-title">
+        <img class="hero-art" src="./assets/neon-city-loop.gif" alt="" aria-hidden="true">
+        <p class="eyebrow">System launcher</p>
+        <h1 id="page-title">Payload launcher</h1>
+        <p class="intro">Choose your HEN payload, then start the loader on your supported console.</p>
+        <div class="platform" id="platform" role="status">Checking platform…</div>
+        <button class="start" id="start" type="button" aria-label="Click to start">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 5v28.5l8 2.5V13.7c0-2.4 1.1-4 3-3.4 2.3.6 2.7 3.2 2.7 5.7v8.3c4.9 2.2 8 0 8-6.2 0-6.4-2.3-9.3-8.9-11.5C26.1 3.6 20 2 20 5ZM2.1 31.4c-3.4 1.2-4 3.2-1.2 4.1 2.6 1 6.9.6 10.3-.6L25 30.1v-5.4L2.1 31.4Zm38-1.3c-2.5-.9-5.7-1.1-8.9-.3L25 32v5.2l12.8-4.5c3.4-1.2 5.1-1.8 2.3-2.6ZM11.2 38v4.8L20 45.5v-5.4L11.2 38Z" fill="currentColor"/></svg>
+          <span class="start-label">Click to start</span>
+        </button>
       </section>
+      <div class="control-panel">
+        <section class="selector" aria-label="HEN selection">
+          <label for="hen-flavor">Choose your HEN flavor</label>
+          <div class="flavors" aria-hidden="true">
+            <div class="flavor">
+              <svg viewBox="0 0 32 32"><path d="M16 2.5 28 9v14L16 29.5 4 23V9l12-6.5Zm0 3.2L7 10.5v11l9 4.8 9-4.8v-11l-9-4.8Zm-1.6 3.7h3.2v8.2h-3.2V9.4Zm0 10h3.2v3.2h-3.2v-3.2Z" fill="currentColor"/></svg>
+              <span><strong>GoldHEN</strong><small>Gold payload</small></span>
+            </div>
+            <div class="flavor">
+              <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 1 0 0 26 13 13 0 0 0 0-26Zm0 3.2a9.8 9.8 0 1 1 0 19.6 9.8 9.8 0 0 1 0-19.6Zm-1.6 3.2h3.2v8.2h-3.2V9.4Zm0 10h3.2v3.2h-3.2v-3.2Z" fill="currentColor"/></svg>
+              <span><strong>PS4HEN</strong><small>Standard payload</small></span>
+            </div>
+            <div class="flavor">
+              <svg viewBox="0 0 32 32"><path d="M16 2.5 28 9v14L16 29.5 4 23V9l12-6.5Zm0 3.2L7 10.5v11l9 4.8 9-4.8v-11l-9-4.8Zm-5 5h10v2.8h-3.6v9h-2.8v-9H11v-2.8Z" fill="currentColor"/></svg>
+              <span><strong>nexHEN</strong><small>PS4 payload</small></span>
+            </div>
+          </div>
+          <select id="hen-flavor" aria-label="Choose your HEN flavor">
+            <option value="./src/ps4/goldhen.bin">GoldHEN</option>
+            <option value="./src/ps4/hen.bin">PS4HEN</option>
+            <option value="./src/ps4/nexHEN-PS4.bin">nexHEN</option>
+          </select>
+          <p class="note">Your choice is saved in this browser.</p>
+        </section>
+      </div>
       <section class="console-panel" aria-label="Console output">
         <div class="console-title">Console output</div>
         <pre id="console" aria-live="polite"></pre>
