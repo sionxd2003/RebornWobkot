@@ -1,25 +1,30 @@
 CACHE MANIFEST
-# build: 20261216-v4
+# build: vista-glass-2
 
 CACHE:
+./vista.jpeg
+./icons/start.png
+./icons/goldhen.png
+./icons/ps4hen.png
+./icons/nexhen.png
 ./
 ./index.html
-./assets/neon-city-loop.gif
-./src/kernel.js
-./src/lapse.js
+./offline.js
 ./src/main.js
 ./src/misc.js
+./src/kernel.js
+./src/lapse.js
 ./src/thread.js
 ./src/userland.js
 ./src/worker.js
 ./src/ps4/afterglow.js
+./src/ps4/impl.js
 ./src/ps4/goldhen.bin
 ./src/ps4/hen.bin
-./src/ps4/impl.js
 ./src/ps4/nexHEN-PS4.bin
+./src/ps4/rebornhen.bin
+./src/ps5/impl.js
+./src/ps5/relapse.js
 
 NETWORK:
 *
-
-FALLBACK:
-./ ./index.html
